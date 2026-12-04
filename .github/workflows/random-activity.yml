@@ -1,9 +1,6 @@
 name: Random 3-5 Days Activity
 
 on:
-  schedule:
-    # Roz 12:10 AM IST (18:40 UTC) par 3-5 day gap check karta hai
-    - cron: '40 18 * * *'
   workflow_dispatch:
 
 jobs:
@@ -22,7 +19,7 @@ jobs:
           TODAY_EPOCH=$(date -u +%s)
           TARGET_FILE="logs/next-run-epoch.txt"
 
-          if [ ! -f "$TARGET_FILE" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+          if [ ! -f "$TARGET_FILE" ]; then
             GAP_DAYS=$(( (RANDOM % 3) + 3 )) # 3, 4, ya 5 days
             NEXT_EPOCH=$(( TODAY_EPOCH + GAP_DAYS * 86400 ))
             echo "$NEXT_EPOCH" > "$TARGET_FILE"
