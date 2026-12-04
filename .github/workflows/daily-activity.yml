@@ -1,9 +1,6 @@
 name: Daily Activity Update
 
 on:
-  schedule:
-    # 18:40 UTC = 12:10 AM IST daily
-    - cron: '40 18 * * *'
   workflow_dispatch:
 
 jobs:
